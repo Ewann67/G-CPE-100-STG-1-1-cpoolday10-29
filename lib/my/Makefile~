@@ -1,0 +1,21 @@
+##
+## EPITECH PROJECT, 2025
+## day10
+## File description:
+## day10
+##
+
+all: final
+
+final: *.o
+	ar rc ../libmy.a *.o
+
+*.o: *.c
+	epiclang -c *.c
+
+clean:
+	rm *.o
+
+
+
+
