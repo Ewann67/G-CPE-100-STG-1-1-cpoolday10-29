@@ -48,7 +48,7 @@ $(OBJ): $(SRC)
 	epiclang -c $(SRC)
 
 clean:
-	rm *.o
+	rm $(OBJ)
 
 
 
