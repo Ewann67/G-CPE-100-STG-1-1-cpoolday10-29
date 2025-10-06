@@ -14,23 +14,21 @@ void my_putchar99(char c)
 
 void my_putnbr(int nb)
 {
-  int	modulo;
+    int modulo;
 
-  modulo = 0;
-  if (nb <= 9 && nb >= 0)
-    my_putchar99(nb + '0');
-  if (nb < 0)
-    {
-      my_putchar99('-');
-      nb = nb * (- 1);
-      if (nb <= 9 && nb >=0)
-        my_putnbr(nb);
+    modulo = 0;
+    if (nb <= 9 && nb >= 0)
+        my_putchar99(nb + '0');
+    if (nb < 0){
+        my_putchar99('-');
+        nb = nb * (- 1);
+        if (nb <= 9 && nb >= 0)
+            my_putnbr(nb);
     }
-  if (nb > 9)
-    {
-      modulo = nb % 10;
-      my_putnbr(nb / 10);
-      my_putchar99(modulo + '0');
+    if (nb > 9){
+        modulo = nb % 10;
+        my_putnbr(nb / 10);
+        my_putchar99(modulo + '0');
     }
 }
 
@@ -89,6 +87,7 @@ static int operation(char operator, int arg1, int arg2)
             return 0;
         return arg1 % arg2;
     }
+    return 0;
 }
 
 int do_op(int argc, char **argv)
@@ -106,10 +105,9 @@ int do_op(int argc, char **argv)
 int main(int argc, char **argv)
 {
     int result;
-    
+
     if (argc > 4 || argc < 3){
         return 84;
-        }
+    }
     my_putnbr(do_op(argc, argv));
-
 }
