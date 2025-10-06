@@ -63,14 +63,19 @@ static int operation(char operator, int arg1, int arg2)
         return arg1 - arg2;
     }
     if (operator == '/'){
+        if (arg2 == 0)
+            return 0;
         return arg1 / arg2;
     }
     if (operator == '*'){
         return (arg1 * arg2);
     }
     if (operator == '%'){
+        if (arg2 == 0)
+            return 0; 
         return arg1 % arg2;
     }
+    return 0;
 }
 
 int do_op(int argc, char **argv)
@@ -91,10 +96,6 @@ int main(int argc, char **argv)
 
     if (argc > 4)
         return 84;
-    if (argv[2][0] == '+' || argv[2][0] == '-' || argv[2][0] == '*'
-        || argv[2][0] == '%' || argv[2][0] == '/'){
-        result = do_op(argc, argv);
-        put_nbr(result);
-    } else
-        return 84;
+    result = do_op(argc, argv);
+    put_nbr(result);
 }
