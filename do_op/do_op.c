@@ -7,14 +7,31 @@
 
 #include <unistd.h>
 
-static void my_putchar99(char c)
+void my_putchar99(char c)
 {
     write(1, &c, 1);
 }
 
-static void put_nbr(int nb)
+void my_putnbr(int nb)
 {
+  int	modulo;
+
+  modulo = 0;
+  if (nb <= 9 && nb >= 0)
     my_putchar99(nb + '0');
+  if (nb < 0)
+    {
+      my_putchar99('-');
+      nb = nb * (- 1);
+      if (nb <= 9 && nb >=0)
+        my_putnbr(nb);
+    }
+  if (nb > 9)
+    {
+      modulo = nb % 10;
+      my_putnbr(nb / 10);
+      my_putchar99(modulo + '0');
+    }
 }
 
 static int my_isnumeric(char nbr)
@@ -67,15 +84,11 @@ static int operation(char operator, int arg1, int arg2)
             return 0;
         return arg1 / arg2;
     }
-    if (operator == '*'){
-        return (arg1 * arg2);
-    }
     if (operator == '%'){
         if (arg2 == 0)
-            return 0; 
+            return 0;
         return arg1 % arg2;
     }
-    return 0;
 }
 
 int do_op(int argc, char **argv)
@@ -83,7 +96,7 @@ int do_op(int argc, char **argv)
     char operator;
     int arg1;
     int arg2;
-    
+
     operator = argv[2][0];
     arg1 = my_getnbr(argv[1]);
     arg2 = my_getnbr(argv[3]);
@@ -93,9 +106,10 @@ int do_op(int argc, char **argv)
 int main(int argc, char **argv)
 {
     int result;
-
-    if (argc > 4)
+    
+    if (argc > 4 || argc < 3){
         return 84;
-    result = do_op(argc, argv);
-    put_nbr(result);
+        }
+    my_putnbr(do_op(argc, argv));
+
 }
